@@ -19,11 +19,36 @@ import shutil
 # Add src to path for imports
 sys.path.append(str(Path(__file__).parent.parent / 'src'))
 
-from parser import PythonParser
-from embeddings import EmbeddingSystem  
-from fast_llm import FastLLMGenerator
-from output_writer import DocumentationWriter
-from models import GeneratedDoc, DocSection
+# Try to import AI components, fall back to mock if not available
+try:
+    from parser import PythonParser
+    from embeddings import EmbeddingSystem  
+    from fast_llm import FastLLMGenerator
+    from output_writer import DocumentationWriter
+    from models import GeneratedDoc, DocSection
+    AI_AVAILABLE = True
+except ImportError as e:
+    print(f"⚠️  AI components not available: {e}")
+    AI_AVAILABLE = False
+    # Mock classes for demo mode
+    class MockParser:
+        def parse_file(self, file_path): return []
+    class MockEmbeddings:
+        def create_chunks(self, symbols): return []
+        def build_embeddings(self, chunks): pass
+        def build_index(self): pass
+        def retrieve_context(self, symbol, k=3): return []
+    class MockLLM:
+        def generate_documentation(self, symbol, context): 
+            return {"symbol_id": symbol.get("id", ""), "sections": [], "overall_confidence": 0.5}
+    class MockWriter:
+        def __init__(self): self.output_dir = None
+        def write_documentation(self, docs): pass
+    
+    PythonParser = MockParser
+    EmbeddingSystem = MockEmbeddings
+    FastLLMGenerator = MockLLM
+    DocumentationWriter = MockWriter
 
 app = Flask(__name__)
 app.secret_key = 'api_doc_generator_secret_key_2025'
@@ -41,12 +66,19 @@ def init_components():
     global parser, embeddings, llm, writer
     
     if parser is None:
-        print("🔧 Initializing AI components...")
+        print("🔧 Initializing components...")
         parser = PythonParser()
         embeddings = EmbeddingSystem()
-        llm = FastLLMGenerator(model_name='starcoder2:3b')
+        
+        if AI_AVAILABLE:
+            llm = FastLLMGenerator(model_name='starcoder2:3b')
+            print("✅ Full AI components ready!")
+        else:
+            llm = FastLLMGenerator()  # Mock version
+            print("⚠️  Running in demo mode (AI components mocked)")
+            
         writer = DocumentationWriter()
-        print("✅ AI components ready!")
+        print("✅ Components initialized!")
 
 def allowed_file(filename):
     """Check if file is allowed Python file."""
@@ -337,3 +369,8 @@ if __name__ == '__main__':
     print("📍 Open your browser to: http://localhost:5001")
     
     app.run(debug=True, host='0.0.0.0', port=5001)
+
+# Vercel serverless function handler
+def handler(request, context=None):
+    """Vercel serverless function entry point."""
+    return app(request.environ, lambda *args: None)

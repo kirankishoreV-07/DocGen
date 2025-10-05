@@ -239,7 +239,7 @@
             <p>Transform your Python code into beautiful documentation with AI</p>
         </div>
 
-        <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px 20px; margin: 0; color: #92400e;">
+        <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px 20px; margin: 0; color: #92400e;" id="demoNotice">
             <strong>🚀 Demo Version:</strong> This Vercel deployment shows the UI and basic parsing. For full AI-powered documentation with semantic embeddings and LLMs, please use the <a href="https://github.com/kirankishoreV-07/DocGen" style="color: #1e40af;">local installation</a>.
         </div>
 
@@ -392,6 +392,25 @@
                 setTimeout(() => msg.remove(), 300);
             });
         }, 5000);
+
+        // Check AI status and adjust demo notice
+        fetch('/api/status')
+            .then(response => response.json())
+            .then(data => {
+                const demoNotice = document.getElementById('demoNotice');
+                if (data.components && !data.components.llm) {
+                    demoNotice.style.display = 'block';
+                } else if (data.components && data.components.llm) {
+                    demoNotice.innerHTML = '<strong>✅ Full AI Mode:</strong> All components loaded successfully. Ready for professional documentation generation!';
+                    demoNotice.style.background = '#d1fae5';
+                    demoNotice.style.borderColor = '#10b981';
+                    demoNotice.style.color = '#065f46';
+                }
+            })
+            .catch(() => {
+                // If status check fails, assume demo mode
+                document.getElementById('demoNotice').style.display = 'block';
+            });
     </script>
 </body>
 </html>
