@@ -1,8 +1,9 @@
-# 🚀 AI-Powered API Documentation Generator
+# 🚀 DocGen - AI-Powered API Documentation Generator
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)]()
+[![GitHub](https://img.shields.io/badge/GitHub-DocGen-blue.svg)](https://github.com/kirankishoreV-07/DocGen)
 
 > **Transform your Python code into beautiful, human-readable documentation using AI**
 
@@ -63,8 +64,8 @@ graph TD
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/kirankishoreV-07/api-documentation-generator.git
-   cd api-documentation-generator
+   git clone https://github.com/kirankishoreV-07/DocGen.git
+   cd DocGen
    ```
 
 2. **Set up virtual environment**
@@ -191,7 +192,7 @@ python file_doc_generator.py --file code.py --verbose
 
 ### Project Structure
 ```
-api-documentation-generator/
+DocGen/
 ├── src/                    # Core modules
 │   ├── parser.py          # AST parsing
 │   ├── embeddings.py      # Semantic embeddings
@@ -234,8 +235,8 @@ api-documentation-generator/
 ## 🤝 Support
 
 - 📧 **Email**: [your-email@example.com]
-- 💬 **Issues**: [GitHub Issues](https://github.com/kirankishoreV-07/api-documentation-generator/issues)
-- 📖 **Docs**: [Wiki](https://github.com/kirankishoreV-07/api-documentation-generator/wiki)
+- 💬 **Issues**: [GitHub Issues](https://github.com/kirankishoreV-07/DocGen/issues)
+- 📖 **Docs**: [Wiki](https://github.com/kirankishoreV-07/DocGen/wiki)
 
 ## 📜 License
 
@@ -252,4 +253,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **⭐ Star this repo if you find it helpful!**
 
-[🚀 Get Started](#-quick-start) | [📖 Documentation](wiki) | [🐛 Report Bug](issues) | [✨ Request Feature](issues)
+[🚀 Get Started](#-quick-start) | [📖 Documentation](https://github.com/kirankishoreV-07/DocGen/wiki) | [🐛 Report Bug](https://github.com/kirankishoreV-07/DocGen/issues) | [✨ Request Feature](https://github.com/kirankishoreV-07/DocGen/issues)
