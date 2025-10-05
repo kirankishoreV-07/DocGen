@@ -1,0 +1,38 @@
+src/
+├── extractor/
+│   ├── __init__.py
+│   ├── ast_parser.py
+│   └── symbol_extractor.py
+├── chunker/
+│   ├── __init__.py
+│   ├── code_chunker.py
+│   └── embeddings.py
+├── retrieval/
+│   ├── __init__.py
+│   ├── faiss_index.py
+│   └── prompt_builder.py
+├── generator/
+│   ├── __init__.py
+│   ├── llm_client.py
+│   └── doc_generator.py
+├── validator/
+│   ├── __init__.py
+│   ├── param_validator.py
+│   ├── return_validator.py
+│   ├── exception_validator.py
+│   └── example_validator.py
+├── output/
+│   ├── __init__.py
+│   ├── markdown_formatter.py
+│   └── manifest.py
+├── models/
+│   ├── __init__.py
+│   └── schema.py
+└── cli/
+    ├── __init__.py
+    └── main.py
+
+docs/
+tests/
+examples/
+config/

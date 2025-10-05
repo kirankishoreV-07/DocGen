@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generating Documentation - API Doc Generator</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .main-content {
+            padding: 50px 40px;
+        }
+
+        .file-info {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-left: 5px solid #667eea;
+        }
+
+        .file-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .file-details {
+            display: flex;
+            gap: 30px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .processing-section {
+            text-align: center;
+        }
+
+        .ai-animation {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .brain-icon {
+            font-size: 4rem;
+            color: #667eea;
+            animation: pulse 2s infinite;
+        }
+
+        .processing-steps {
+            margin: 40px 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .step.active {
+            background: #eff6ff;
+            border-left: 4px solid #667eea;
+        }
+
+        .step.completed {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .step.active .step-icon {
+            background: #667eea;
+            color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        .step.completed .step-icon {
+            background: #10b981;
+            color: white;
+        }
+
+        .step.pending .step-icon {
+            background: #e2e8f0;
+            color: #64748b;
+        }
+
+        .step-text {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .step-desc {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.5s ease;
+            animation: shimmer 2s infinite;
+        }
+
+        .status-text {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #475569;
+            margin-top: 20px;
+        }
+
+        .results-container {
+            display: none;
+        }
+
+        .error-container {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .error-icon {
+            font-size: 3rem;
+            color: #ef4444;
+            margin-bottom: 20px;
+        }
+
+        .error-message {
+            font-size: 1.1rem;
+            color: #ef4444;
+            margin-bottom: 20px;
+        }
+
+        .retry-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .retry-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200px 0; }
+            100% { background-position: 200px 0; }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 30px 20px;
+            }
+            
+            .file-details {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-cogs"></i> Generating Documentation</h1>
+            <p>Our AI is analyzing your code and creating beautiful documentation</p>
+        </div>
+
+        <div class="main-content">
+            <div class="file-info">
+                <div class="file-name">
+                    <i class="fas fa-file-code"></i> {{ filename }}
+                </div>
+                <div class="file-details">
+                    <div><i class="fas fa-hdd"></i> Size: {{ "%.1f"|format(file_size / 1024) }} KB</div>
+                    <div><i class="fas fa-clock"></i> Started: <span id="startTime"></span></div>
+                    <div><i class="fas fa-microchip"></i> Model: StarCoder2-3B</div>
+                </div>
+            </div>
+
+            <div class="processing-section" id="processingSection">
+                <div class="ai-animation">
+                    <i class="fas fa-brain brain-icon"></i>
+                </div>
+
+                <div class="processing-steps">
+                    <div class="step active" id="step1">
+                        <div class="step-icon">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                        <div class="step-text">
+                            <div class="step-title">Parsing Code Structure</div>
+                            <div class="step-desc">Analyzing functions, classes, and methods using AST</div>
+                        </div>
+                    </div>
+
+                    <div class="step pending" id="step2">
+                        <div class="step-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="step-text">
+                            <div class="step-title">Building Context Embeddings</div>
+                            <div class="step-desc">Creating semantic understanding with BGE embeddings</div>
+                        </div>
+                    </div>
+
+                    <div class="step pending" id="step3">
+                        <div class="step-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="step-text">
+                            <div class="step-title">Generating Documentation</div>
+                            <div class="step-desc">AI is writing human-readable explanations</div>
+                        </div>
+                    </div>
+
+                    <div class="step pending" id="step4">
+                        <div class="step-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="step-text">
+                            <div class="step-title">Formatting & Validation</div>
+                            <div class="step-desc">Creating beautiful markdown output</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="status-text" id="statusText">
+                    Initializing AI components...
+                </div>
+            </div>
+
+            <div class="error-container" id="errorContainer">
+                <div class="error-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="error-message" id="errorMessage">
+                    Something went wrong during processing
+                </div>
+                <button class="retry-btn" onclick="window.location.href='/'">
+                    <i class="fas fa-redo"></i> Try Another File
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const steps = ['step1', 'step2', 'step3', 'step4'];
+        const statusTexts = [
+            'Parsing code structure and extracting symbols...',
+            'Building semantic embeddings for context understanding...',
+            'Generating human-readable documentation with AI...',
+            'Finalizing documentation and creating output...'
+        ];
+
+        let currentStep = 0;
+        let startTime = Date.now();
+
+        // Set start time
+        document.getElementById('startTime').textContent = new Date().toLocaleTimeString();
+
+        function updateStep(stepIndex) {
+            // Mark previous steps as completed
+            for (let i = 0; i < stepIndex; i++) {
+                const step = document.getElementById(steps[i]);
+                step.classList.remove('active', 'pending');
+                step.classList.add('completed');
+                step.querySelector('.step-icon i').className = 'fas fa-check';
+            }
+
+            // Mark current step as active
+            if (stepIndex < steps.length) {
+                const currentStepEl = document.getElementById(steps[stepIndex]);
+                currentStepEl.classList.remove('pending');
+                currentStepEl.classList.add('active');
+                
+                // Update status text
+                document.getElementById('statusText').textContent = statusTexts[stepIndex];
+                
+                // Update progress
+                const progress = ((stepIndex + 1) / steps.length) * 100;
+                document.getElementById('progressFill').style.width = progress + '%';
+            }
+        }
+
+        function showError(message) {
+            document.getElementById('processingSection').style.display = 'none';
+            document.getElementById('errorContainer').style.display = 'block';
+            document.getElementById('errorMessage').textContent = message;
+        }
+
+        function redirectToResults(data) {
+            // Store results in sessionStorage for the results page
+            sessionStorage.setItem('documentationResults', JSON.stringify(data));
+            window.location.href = '/results';
+        }
+
+        // Simulate processing steps
+        function simulateProcessing() {
+            const stepDuration = 1500; // 1.5 seconds per step
+            
+            const stepTimer = setInterval(() => {
+                currentStep++;
+                if (currentStep < steps.length) {
+                    updateStep(currentStep);
+                } else {
+                    clearInterval(stepTimer);
+                    // Start actual processing
+                    processFile();
+                }
+            }, stepDuration);
+        }
+
+        function processFile() {
+            fetch('/process/{{ unique_filename }}')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Mark all steps as completed
+                        updateStep(steps.length);
+                        document.getElementById('statusText').textContent = 'Documentation generated successfully!';
+                        
+                        // Redirect to results after a short delay
+                        setTimeout(() => {
+                            redirectToResults(data);
+                        }, 1000);
+                    } else {
+                        showError(data.error || 'Processing failed');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showError('Network error occurred. Please try again.');
+                });
+        }
+
+        // Start the process
+        setTimeout(() => {
+            updateStep(0);
+            simulateProcessing();
+        }, 1000);
+
+        // Update elapsed time
+        setInterval(() => {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            const timeStr = minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
+            
+            const timeElements = document.querySelectorAll('.file-details div');
+            if (timeElements.length > 1) {
+                timeElements[1].innerHTML = `<i class="fas fa-clock"></i> Elapsed: ${timeStr}`;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project-specific
+# Generated documentation (keep examples but ignore large outputs)
+generated_docs/
+reports/
+temp_*/
+lstm_docs/
+improved_docs/
+unified_docs/
+test_*/
+
+# Model files (too large for git)
+*.pkl
+*.h5
+*.model
+*.bin
+
+# Temporary files
+*.tmp
+*.temp
+.temp/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# API keys and sensitive config
+.env
+config.json
+secrets.json
+
+# Large data files
+*.csv
+*.json
+!requirements.json
+!package.json
+
+# Documentation outputs that are too large
+API_Documentation.md
+*_documentation.md
+
+# Web app uploads
+web_app/uploads/
+web_app/static/generated/
